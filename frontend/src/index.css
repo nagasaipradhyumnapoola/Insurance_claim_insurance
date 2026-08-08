@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+/* DINAI design tokens — enterprise dark, single blue accent.
+   Kept as CSS variables so the whole surface can be re-themed from one place. */
+@theme {
+  --color-canvas: #070b14;
+  --color-surface: #0d1424;
+  --color-surface-2: #131c30;
+  --color-line: #1e2a44;
+  --color-line-soft: #17223a;
+
+  --color-ink: #e8eefc;
+  --color-ink-dim: #93a3c0;
+  --color-ink-faint: #61708d;
+
+  --color-accent: #3b82f6;
+  --color-accent-soft: #1e3a8a;
+  --color-accent-glow: #60a5fa;
+
+  --color-risk-low: #10b981;
+  --color-risk-med: #f59e0b;
+  --color-risk-high: #ef4444;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+* { border-color: var(--color-line); }
+
+html, body, #root { height: 100%; }
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv02", "cv03", "cv04", "tnum";
+}
+
+/* Ambient depth — a single subtle radial so the dark surface isn't flat */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(900px 500px at 12% -8%, rgba(59, 130, 246, 0.10), transparent 60%),
+    radial-gradient(700px 420px at 100% 0%, rgba(37, 99, 235, 0.06), transparent 60%);
+  z-index: 0;
+}
+
+#root { position: relative; z-index: 1; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #1c2740; border-radius: 99px; border: 2px solid var(--color-canvas); }
+::-webkit-scrollbar-thumb:hover { background: #27354f; }
+
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: 6px; }
+
+@keyframes fade-up { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes shimmer { 100% { transform: translateX(100%); } }
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(59,130,246,.45);} 70% { box-shadow: 0 0 0 10px rgba(59,130,246,0);} 100% { box-shadow: 0 0 0 0 rgba(59,130,246,0);} }
+
+.animate-fade-up { animation: fade-up .35s cubic-bezier(.22,.61,.36,1) both; }
+.pulse-ring { animation: pulse-ring 2s infinite; }
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-surface-2);
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.05), transparent);
+  animation: shimmer 1.4s infinite;
+}
+
+.card {
+  background: color-mix(in oklab, var(--color-surface) 92%, transparent);
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  backdrop-filter: blur(8px);
+}
+
+.hairline { border-bottom: 1px solid var(--color-line-soft); }
